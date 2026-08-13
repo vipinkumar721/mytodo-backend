@@ -66,20 +66,19 @@ const loginUser = async (req, res) => {
     // Step 1: User ko email se find karein
     const user = await User.findOne({ email });
 
-    // Step 2: User exist karta hai YA NAHI, aur password match (aapka instance method)
+    // Step 2: User exist karta hai YA NAHI, aur password match
     if (user && (await user.matchPassword(password))) {
       
       // Step 3: Token Generate karein
-      generateToken(res, user._id); 
+      // Agar aapka generateToken function sirf token banakar return karta hai (cookie set nahi karta)
+      // toh aap usko ek variable mein save kar lein. 
+      // Example: const token = generateToken(user._id);
+      const token = generateToken(res, user._id);
 
       res.status(200).json({
         success: true,
         message: "Logged in successfully",
-        user: {
-          _id: user._id,
-          name: user.name,
-          email: user.email,
-        },
+        token: token, // 👈 YAHAN TOKEN BHEJNA ZAROORI HAI
       });
     } else {
       res.status(401).json({ success: false, message: "Invalid email or password" });
