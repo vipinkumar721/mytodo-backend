@@ -1,6 +1,6 @@
 // controllers/authController.js
 
-const User = require("../models/user.model.js"); 
+const User = require("../models/user.model.js");
 const userZodSchema = require("../validations/user.validation.js");
 const generateToken = require("../utils/generate.token.js"); // Extension hata diya, Node automatically samajh jata hai
 
@@ -24,7 +24,9 @@ const registerUser = async (req, res) => {
     // Step 2: Check if user already exists
     const userExists = await User.findOne({ email });
     if (userExists) {
-      return res.status(400).json({ success: false, message: "User already exists" });
+      return res
+        .status(400)
+        .json({ success: false, message: "User already exists" });
     }
 
     // Step 3: Create user (Password automatically hash hoga aapke pre-save middleware se)
@@ -36,15 +38,13 @@ const registerUser = async (req, res) => {
 
     // Step 4: Generate Token (Cookie set karein) & Send Success Response
     if (user) {
-      generateToken(res, user._id); 
-      
+      const token = generateToken(res, user._id);
+
       res.status(201).json({
         success: true,
         message: "User registered successfully",
         user: {
-          _id: user._id,
-          name: user.name,
-          email: user.email,
+          token: token,
         },
       });
     } else {
@@ -68,21 +68,20 @@ const loginUser = async (req, res) => {
 
     // Step 2: User exist karta hai YA NAHI, aur password match (aapka instance method)
     if (user && (await user.matchPassword(password))) {
-      
       // Step 3: Token Generate karein
-      generateToken(res, user._id); 
+      const token = generateToken(res, user._id);
 
       res.status(200).json({
         success: true,
         message: "Logged in successfully",
         user: {
-          _id: user._id,
-          name: user.name,
-          email: user.email,
+          token: token,
         },
       });
     } else {
-      res.status(401).json({ success: false, message: "Invalid email or password" });
+      res
+        .status(401)
+        .json({ success: false, message: "Invalid email or password" });
     }
   } catch (error) {
     console.error("Login Error: ", error);
