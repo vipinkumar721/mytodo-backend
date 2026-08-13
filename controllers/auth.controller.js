@@ -38,7 +38,7 @@ const registerUser = async (req, res) => {
 
     // Step 4: Generate Token (Cookie set karein) & Send Success Response
     if (user) {
-      const token = generateToken(res, user._id);
+      const token = generateToken(res, user._id, user.name);
 
       res.status(201).json({
         success: true,
@@ -69,7 +69,7 @@ const loginUser = async (req, res) => {
     // Step 2: User exist karta hai YA NAHI, aur password match (aapka instance method)
     if (user && (await user.matchPassword(password))) {
       // Step 3: Token Generate karein
-      const token = generateToken(res, user._id);
+      const token = generateToken(res, user._id, user.name);
 
       res.status(200).json({
         success: true,

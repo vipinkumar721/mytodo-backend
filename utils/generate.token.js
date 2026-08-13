@@ -1,8 +1,8 @@
 const jwt = require("jsonwebtoken");
 
-const generateToken = (res, userId) => {
+const generateToken = (res, userId, name) => {
   // JWT banayein jisme user ki ID payload ke roop mein ho
-  const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
+  const token = jwt.sign({ userId, name }, process.env.JWT_SECRET, {
     expiresIn: "30d", // Token 30 din tak valid rahega
   });
 
