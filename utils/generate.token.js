@@ -13,7 +13,6 @@ res.cookie("token", token, {
     sameSite: process.env.NODE_ENV === "production" ? "none" : "strict", // Cross-domain ke liye "none"
     maxAge: 30 * 24 * 60 * 60 * 1000,
   });
-  return token;
 };
 
 module.exports = generateToken;
