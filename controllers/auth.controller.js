@@ -66,9 +66,17 @@ const loginUser = async (req, res) => {
     // Step 1: User ko email se find karein
     const user = await User.findOne({ email });
 
-    // Step 2: User exist karta hai YA NAHI, aur password match (aapka instance method)
-    if (user && (await user.matchPassword(password))) {
-      // Step 3: Token Generate karein
+    // Step 2: NAYA LOGIC - Agar user database mein exist nahi karta
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "USER_NOT_FOUND" // Frontend isko catch karega
+      });
+    }
+
+    // Step 3: Password match check karein (aapka instance method)
+    if (await user.matchPassword(password)) {
+      // Step 4: Token Generate karein
       const token = generateToken(res, user._id, user.name);
 
       res.status(200).json({
@@ -79,6 +87,7 @@ const loginUser = async (req, res) => {
         },
       });
     } else {
+      // Agar user exist karta hai par password galat hai
       res
         .status(401)
         .json({ success: false, message: "Invalid email or password" });
