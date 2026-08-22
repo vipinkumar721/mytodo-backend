@@ -10,7 +10,7 @@ const userZodSchema = z.object({
   email: z
     .string({ required_error: "Email is required" })
     .email("Please enter a valid email address")
-    // 👇 NAYA REGEX: Ab yeh .com aur .in dono accept karega
+    
     .regex(
       /^[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|in)$/,
       "Aapne invalid domain use ki hai, kripya sirf .com ya .in wali email bharein",

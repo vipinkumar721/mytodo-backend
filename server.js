@@ -7,9 +7,9 @@ const userRouter = require("./routes/user.routes.js");
 const todoRoutes = require("./routes/todo.routes.js");
 const { notFound, errorHandler } = require("./middlewares/error.middleware.js");
 const app = express();
-const dns = require("dns"); // 👈 1. DNS module import kiya
+const dns = require("dns"); // 👈 1. DNS module import
 
-// 👈 2. Aapka DNS bypass code (Database connect hone se pehle lagana hai)
+
 if (process.env.NODE_ENV !== "production") {
     dns.setServers(["1.1.1.1", "8.8.8.8"]);
 }
@@ -26,9 +26,6 @@ app.use(
   })
 );
 
-// app.get("/", (req, res) => {
-//   res.send("API is Listening...");
-// });
 
 app.use("/api/users", userRouter);
 app.use("/api/todos", todoRoutes);

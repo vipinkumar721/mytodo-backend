@@ -3,14 +3,14 @@ const cloudinary = require("cloudinary").v2;
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const multer = require("multer");
 
-// 1. Cloudinary configure karein
+// 1. Cloudinary configure
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// 2. Storage engine banayein
+// 2. Storage engine 
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
@@ -19,11 +19,11 @@ const storage = new CloudinaryStorage({
   },
 });
 
-// 3. Multer middleware export karein (WITH FUTURE-PROOFING)
+// 3. Multer middleware export 
 const upload = multer({
   storage: storage,
   limits: {
-    fileSize: 5 * 1024 * 1024, // 5 MB ki limit (Future-proofing)
+    fileSize: 5 * 1024 * 1024, // 5 MB max limit (Future-proofing)
   },
 });
 

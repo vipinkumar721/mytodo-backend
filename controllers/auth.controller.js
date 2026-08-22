@@ -2,7 +2,7 @@
 
 const User = require("../models/user.model.js");
 const userZodSchema = require("../validations/user.validation.js");
-const generateToken = require("../utils/generate.token.js"); // Extension hata diya, Node automatically samajh jata hai
+const generateToken = require("../utils/generate.token.js"); 
 
 // ==========================================
 // 1. REGISTER USER (Signup)
@@ -63,20 +63,19 @@ const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Step 1: User ko email se find karein
     const user = await User.findOne({ email });
 
-    // Step 2: NAYA LOGIC - Agar user database mein exist nahi karta
+    
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: "USER_NOT_FOUND" // Frontend isko catch karega
+        message: "USER_NOT_FOUND" 
       });
     }
 
-    // Step 3: Password match check karein (aapka instance method)
+    // Step 3: Password match
     if (await user.matchPassword(password)) {
-      // Step 4: Token Generate karein
+      // Step 4: Token Generate
       const token = generateToken(res, user._id, user.name);
 
       res.status(200).json({
@@ -87,7 +86,7 @@ const loginUser = async (req, res) => {
         },
       });
     } else {
-      // Agar user exist karta hai par password galat hai
+      
       res
         .status(401)
         .json({ success: false, message: "Invalid email or password" });
@@ -112,7 +111,7 @@ const logoutUser = (req, res) => {
   res.status(200).json({ success: true, message: "Logged out successfully" });
 };
 
-// Teeno functions ko ek sath export karein
+
 module.exports = {
   registerUser,
   loginUser,

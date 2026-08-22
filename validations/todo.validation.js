@@ -12,14 +12,13 @@ const todoZodSchema = z.object({
   image: z
     .string()
     .url("Please provide a valid image URL")
-    .optional() // Isko optional bana diya
-    .or(z.literal("")), // Agar empty string aayi toh bhi error nahi dega
+    .optional() 
+    .or(z.literal("")),
 
-  // FIX: z.coerce.boolean() lagaya gaya hai
   isCompleted: z.preprocess((val) => {
     if (val === "true" || val === true) return true;
     if (val === "false" || val === false) return false;
-    return undefined; // Agar postman se isCompleted bheja hi na jaye, toh undefined bhejo, Mongoose apna default (false) laga lega
+    return undefined; 
   }, z.boolean().optional()),
 });
 

@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-// Mongoose Pre-save Middleware: Password hash karne ke liye
+// Mongoose Pre-save Middleware: Password hash
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
     return;
@@ -35,7 +35,7 @@ userSchema.pre("save", async function () {
 });
 
 // Instance Method (matchPassword)
-// Login ke time entered password aur hashed password compare karne ke liye
+
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
